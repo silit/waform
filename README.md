@@ -20,7 +20,6 @@ public/logo-512.png    logo; assets/logo-900.png Marketplace yükleme boyutu
 assets/listing.md      Marketplace formu için hazır metinler, kategori, inceleme notu
 vercel.json            /auth, /callback, /setup, /install, /uninstall yönlendirmeleri
 test/run.js            script testleri (31), test/app.js uygulama testleri (34, sahte Webflow API ile)
-site/index.html        landing'in artifact önizleme sürümü
 ```
 
 ## Marketplace uygulaması nasıl çalışır
@@ -88,15 +87,6 @@ npm run logo        # assets/logo.svg'den PNG'leri üretir
 Vercel'de yerel çalıştırmak için `npx vercel dev` (Vercel CLI girişi gerekir); testler için gerekmez.
 
 Kaynak dosyada asla `</script>` geçmemeli (inline kullanımda tag'i kapatır).
-
-## Yayına alma adımları
-
-1. **GitHub:** public `waform` repo'su, bu klasör push, `v0.1.0` tag'i. jsDelivr: `https://cdn.jsdelivr.net/gh/silit/waform@0.1.0/dist/waform.min.js`. Bu URL'yi `.env.example`'daki `WAFORM_SCRIPT_URL`, `public/index.html`'deki Script URL alanı ve `api/[path].js` varsayılanına yaz.
-2. **Webflow uygulama kaydı:** kendi workspace'inde Apps & Integrations > App Development > Create an App. Building blocks: Data Client; Redirect URI `https://<vercel-adresi>/callback`; scope'lar `sites:read sites:write custom_code:read custom_code:write`. Client ID ve Secret'ı al (secret bir kez gösterilir).
-3. **Vercel:** GitHub ile giriş, "Import" ile repo'yu seç, deploy. Settings > Environment Variables'a `.env.example`'daki değişkenleri gir, Redeploy. Adresi Webflow'daki Redirect URI ile birebir eşle.
-4. **Test:** `https://<vercel-adresi>/auth` → test siteni seç → numara gir → Install → yayındaki sitede form gönder.
-5. **Marketplace:** `assets/listing.md`'deki metinler, `assets/logo-900.png`, 3-5 ekran görüntüsü (1280x846), privacy ve terms adresleri; form: https://developers.webflow.com/submit
-6. **Sonraki sürüm:** Pro katmanı (Paddle abonelik): Webflow form webhook'u ile işletme sahibine Telegram/WhatsApp bildirimi ve Google Sheets kaydı.
 
 ## Lisans
 
